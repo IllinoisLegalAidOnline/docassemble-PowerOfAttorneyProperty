@@ -157,13 +157,30 @@ code: |
     snapshot_path = url_args['from']
   else:
     snapshot_path = "random"
-    random_path = random.randint(1, 3)
-    if random_path == 1:
-      user_path = "Federico"
-    elif random_path == 2:
-      user_path = "Lisa"
-    else:
-      user_path = "Shirley"
+    user_path = "random"
+    #random_path = random.randint(1, 3)
+    #if random_path == 1:
+    #  user_path = "Federico"
+    #elif random_path == 2:
+    #  user_path = "Lisa"
+    #else:
+    #  user_path = "Shirley"
+---
+code: |
+ def which_video(user_path):
+   if user_path == "random":
+     random_num = random.randint(1, 3)
+     if random_num == 1:
+       return "Federico"
+     elif random_num == 2:
+       return "Lisa"
+     else:
+       return "Shirley"
+   return user_path
+---
+reconsider: True
+code: |
+  pick_persona = which_video(user_path)
 ---
 id: welcome
 question: |
@@ -175,15 +192,15 @@ subquestion: |
 
   This program has videos with information about making a Power of Attorney for Property. You do not have to watch them, but you may find them helpful.
 
-  % if user_path == "Shirley":
+  % if pick_persona == "Shirley":
   [YOUTUBE iVmpNj-Hzd4]
-  % elif user_path == "Federico" or user_path == "Frederico":
+  % elif pick_persona == "Federico":
   [YOUTUBE hR_zxp7YB-g]
-  % elif user_path == "Lisa":
+  % else:
   [YOUTUBE Dgjy-p6sRPo]
   % endif
   
-  To learn more, read ILAO's article about [**Power of Attorney for Property basics**](https://www.illinoislegalaid.org/legal-information/setting-power-attorney-property).
+  To learn more, read ILAO's article about [**Power of Attorney for Property basics**](https://www.illinoislegalaid.org/node/31891).
 field: sees_nav_bar
 ---
 id: accept terms
@@ -227,11 +244,11 @@ question: |
 subquestion: |
   A Power of Attorney for Property lets you choose a person you trust to make decisions for you about your property and finances when you can't make decisions for yourself. Someone with this power is called an "agent."
 
-  % if user_path == "Shirley":
+  % if pick_persona == "Shirley":
   [YOUTUBE KKRyIL5LuCY]
-  % elif user_path == "Federico" or user_path == "Frederico":
+  % elif pick_persona == "Federico":
   [YOUTUBE 15dTSIHpSEA]
-  % elif user_path == "Lisa":
+  % else:
   [YOUTUBE BMlVt6txyNg]
   % endif
 
@@ -289,11 +306,11 @@ template: video_agent
 subject: |
   **Video: Who should I pick as my agent?**
 content: |
-  % if user_path == "Shirley":
+  % if pick_persona == "Shirley":
   [YOUTUBE s7aUF4HKIzk]
-  % elif user_path == "Federico" or user_path == "Frederico":
+  % elif pick_persona == "Federico":
   [YOUTUBE zpJhrzaSRGA]
-  % elif user_path == "Lisa":
+  % else:
   [YOUTUBE RZm4KAS8CtY]
   % endif
 ---
@@ -312,7 +329,7 @@ subquestion: |
 
   **Note:** If you can communicate and understand your choices, you are the final decision maker.
 
-  To learn more, read ILAO's article about [**setting up a Power of Attorney for Property**](https://www.illinoislegalaid.org/legal-information/setting-power-attorney-property).
+  To learn more, read ILAO's article on [**how to set up a power of attorney for property**](https://www.illinoislegalaid.org/node/31881).
 ---
 id: completion guide
 question: |
@@ -657,11 +674,11 @@ template: video_agent_powers
 subject: |
   **Video: What powers am I giving my agent?**
 content: |
-  % if user_path == "Shirley":
+  % if pick_persona == "Shirley":
   [YOUTUBE GWLxQyetyWE]
-  % elif user_path == "Federico" or user_path == "Frederico":
+  % elif pick_persona == "Federico":
   [YOUTUBE ZChMJaeQmPo]
-  % elif user_path == "Lisa":
+  % else:
   [YOUTUBE I81CaReGbaE]
   % endif
 ---
@@ -790,7 +807,7 @@ subquestion: |
 
   The Consent for Release of Information is a one-time use form. It is only valid for 1 year or 90 days for medical records. If you want the SSA to release information after that time, you will need to sign a new Consent for Release of Information.
 
-  You may want to make ${agent.name_full()} your representative payee. To learn more, read ILAO's article about [**representative payees for Social Security recipients**](https://www.illinoislegalaid.org/legal-information/representative-payee-ssa-benefits).
+  You may want to make ${agent.name_full()} your representative payee. To learn more, read ILAO's [**Representative payees for SSI and Social Security recipients FAQ**](https://www.illinoislegalaid.org/node/32651).
 fields:
   - no label: ssn_authority
     datatype: yesnoradio                                                      
@@ -814,7 +831,7 @@ subquestion: |
 
   The Consent for Release of Information is a one-time use form. It is only valid for 1 year or 90 days for medical records. If you want the SSA to release information after that time, you will need to sign a new Consent for Release of Information.
 
-  You may want to make ${agent.name_full()} your representative payee. To learn more, read ILAO's article about [**representative payees for Social Security recipients**](https://www.illinoislegalaid.org/legal-information/representative-payee-ssa-benefits).
+  You may want to make ${agent.name_full()} your representative payee. To learn more, read ILAO's [**Representative payees for SSI and Social Security recipients FAQ**](https://www.illinoislegalaid.org/node/32651).
 ---
 id: principal phone
 question: |
@@ -1236,11 +1253,11 @@ template: video_when_effect
 subject: |
   **Video: When does a POA for Property go into effect?**
 content: |
-  % if user_path == "Shirley":
+  % if pick_persona == "Shirley":
   [YOUTUBE TB5zr804MT4]
-  % elif user_path == "Federico" or user_path == "Frederico":
+  % elif pick_persona == "Federico":
   [YOUTUBE 91-jZQBqIFs]
-  % elif user_path == "Lisa":
+  % else:
   [YOUTUBE dYfra7eRTx0]
   % endif
 ---
@@ -1317,11 +1334,11 @@ template: video_when_end
 subject: |
   **Video: When does my Power of Attorney end?**
 content: |
-  % if user_path == "Shirley":
+  % if pick_persona == "Shirley":
   [YOUTUBE 1F6ogUQHaTA]
-  % elif user_path == "Federico" or user_path == "Frederico":
+  % elif pick_persona == "Federico":
   [YOUTUBE dq2xc4tMg_g]
-  % elif user_path == "Lisa":
+  % else:
   [YOUTUBE 8SLjaI_mfuE]
   % endif
 ---
@@ -1339,11 +1356,11 @@ subquestion: |
   % if for_yourself == True:
   This Power of Attorney for Property will last until your death. However, you may choose to end it earlier. If you only want the Power of Attorney to last for a specific time, click **No**.
 
-  You can end a Power of Attorney by making a formal Revocation. To make a Power of Attorney Revocation, use ILAO's [**Power of Attorney Revocation Easy Form**](https://www.illinoislegalaid.org/legal-information/power-attorney-revocation).
+  You can end a Power of Attorney by making a formal Revocation. To make a Power of Attorney Revocation, use ILAO's [**Power of attorney revocation Easy Form**](https://www.illinoislegalaid.org/node/30816).
   % else:
   This Power of Attorney for Property will last until ${principal.name_full()}'s death. However, they may choose to end it earlier. If they only want the Power of Attorney to last for a specific time, click **No**.
 
-  ${principal.name_full()} can end a Power of Attorney by making a formal Revocation. To make a Power of Attorney Revocation, use ILAO's [**Power of Attorney Revocation Easy Form**](https://www.illinoislegalaid.org/legal-information/power-attorney-revocation).
+  ${principal.name_full()} can end a Power of Attorney by making a formal Revocation. To make a Power of Attorney Revocation, use ILAO's [**Power of attorney revocation Easy Form**](https://www.illinoislegalaid.org/node/30816).
   % endif
 fields:
   - no label: end_at_death
@@ -1355,7 +1372,7 @@ subject: |
 content: |  
   They can create a Power of Attorney Revocation to end a Power of Attorney.
   
-  To make a Power of Attorney Revocation, use ILAO's [**Power of Attorney Revocation Easy Form**](https://www.illinoislegalaid.org/legal-information/power-attorney-revocation).
+  To make a Power of Attorney Revocation, use ILAO's [**Power of attorney revocation Easy Form**](https://www.illinoislegalaid.org/node/30816).
 ---
 id: revocation
 question: |
@@ -1531,11 +1548,11 @@ question: |
 subquestion: |
   Your forms are ready. View and download your forms below. Click **Make changes** to fix any mistakes.
 
-  % if user_path == "Shirley":
+  % if pick_persona == "Shirley":
   [YOUTUBE NE0faXuz5v4]
-  % elif user_path == "Federico" or user_path == "Frederico":
+  % elif pick_persona == "Federico":
   [YOUTUBE g5Vdv0hWJ6g]
-  % elif user_path == "Lisa":
+  % else:
   [YOUTUBE F2QbdrhcZ0g]
   % endif
   
